@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Department Event Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Registration Form -->
+        <div id="mainForm" class="form-card active">
+            <h1 class="form-title">Event Registration</h1>
+            <p class="form-subtitle">Fill in your details to register</p>
+            
+            <form id="studentForm">
+                <!-- Student Details Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Student Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="studentName">Student Name <span class="required">*</span></label>
+                        <input type="text" id="studentName" name="studentName" required>
+                        <span class="error-message" id="studentNameError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="collegeName">College Name <span class="required">*</span></label>
+                        <input type="text" id="collegeName" name="collegeName" required>
+                        <span class="error-message" id="collegeNameError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" pattern="[0-9]{10}" maxlength="10" required>
+                        <span class="error-message" id="phoneNumberError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="year">Year <span class="required">*</span></label>
+                        <select id="year" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1st">1st</option>
+                            <option value="2nd">2nd</option>
+                            <option value="3rd">3rd</option>
+                        </select>
+                        <span class="error-message" id="yearError"></span>
+                    </div>
+                </div>
+                
+                <!-- Department Selection Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Department Selection <span class="required">*</span></h2>
+                    
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="department" value="transportation" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Transportation & Logistics</span>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="department" value="technical" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Technical</span>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="department" value="finance" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Finance (Budgeting etc)</span>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="department" value="backstage" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Backstage / Escort</span>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="department" value="moc" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">MOC</span>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="department" value="stage" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Stage & Decor</span>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="department" value="food" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Food</span>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="department" value="media" required>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Media</span>
+                        </label>
+                    </div>
+                    <span class="error-message" id="departmentError"></span>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Next</button>
+            </form>
+        </div>
+        
+        <!-- Department Forms Container -->
+        <div id="departmentForm" class="form-card">
+            <button id="backButton" class="btn btn-back">← Back</button>
+            <div id="departmentFormContent"></div>
+        </div>
+        
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <div class="success-icon">✓</div>
+                <h2>Registration Successful!</h2>
+                <p>Your registration has been submitted successfully.</p>
+                <button id="closeModal" class="btn btn-primary">Close</button>
+            </div>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
